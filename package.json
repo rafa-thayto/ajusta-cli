@@ -53,6 +53,6 @@
     "@types/qrcode-terminal": "^0.12.2",
     "tsup": "^8.5.1",
     "tsx": "^4.23.16",
-    "typescript": "^5.8.3"
+    "typescript": "^7.1.2"
   }
 }
