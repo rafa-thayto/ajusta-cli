@@ -9,10 +9,10 @@ function tmpDir(prefix: string): string {
   return fs.mkdtempSync(path.join(os.tmpdir(), prefix));
 }
 
-test("checkNodeVersion passes on 18+ and fails below", () => {
-  assert.equal(checkNodeVersion("18.0.0").status, "pass");
+test("checkNodeVersion passes on 20+ and fails below", () => {
+  assert.equal(checkNodeVersion("20.0.0").status, "pass");
   assert.equal(checkNodeVersion("22.16.0").status, "pass");
-  const old = checkNodeVersion("16.20.0");
+  const old = checkNodeVersion("18.20.0");
   assert.equal(old.status, "fail");
   assert.ok(old.hint);
 });

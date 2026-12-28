@@ -221,7 +221,7 @@ With `--stream --json`, one line per status change precedes it:
 
 ### `ajusta doctor`
 
-Checks Node ≥18, `GET /health` on the API, a writable config dir, the installed skill (missing, or drifted from the packaged copy) and available updates.
+Checks Node ≥20, `GET /health` on the API, a writable config dir, the installed skill (missing, or drifted from the packaged copy) and available updates.
 
 ```json
 { "ok": true, "cliVersion": "1.10.0", "checks": [ { "id": "skill", "status": "warn", "message": "...", "hint": "ajusta install-skill --force" } ] }

@@ -23,7 +23,7 @@ export interface DoctorReport {
   checks: DoctorCheck[];
 }
 
-const MIN_NODE_MAJOR = 18;
+const MIN_NODE_MAJOR = 20;
 
 export function checkNodeVersion(version: string = process.versions.node): DoctorCheck {
   const major = parseInt(version.split(".")[0] ?? "0", 10);
