@@ -15,6 +15,16 @@ export function stopActiveSpinner() {
   }
 }
 
+/**
+ * Start a spinner on stderr. While it spins the terminal is raw, so ora reads
+ * stdin to see Ctrl+C, but it only resumes a stdin that was paused: one nobody
+ * has read yet is not, and Ctrl+C would do nothing. Pause it first.
+ */
+export function startSpinner(text: string): Ora {
+  if (process.stdin.isTTY) process.stdin.pause();
+  return ora({ text, stream: process.stderr }).start();
+}
+
 interface SpinnerOpts {
   retries?: number;
   successText?: string;
@@ -53,9 +63,7 @@ export async function withSpinner<T>(
   const maxRetries = opts.retries ?? MAX_RETRIES;
   const useSpinner = isTTY() && !isJsonMode();
 
-  const spinner = useSpinner
-    ? ora({ text, stream: process.stderr }).start()
-    : null;
+  const spinner = useSpinner ? startSpinner(text) : null;
 
   if (spinner) activeSpinner = spinner;
 

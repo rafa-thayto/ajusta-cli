@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import chalk from "chalk";
-import ora, { type Ora } from "ora";
+import type { Ora } from "ora";
 import type { OrderCreatedResponse, OrderStatus } from "./api.js";
 import type { Product } from "./constants.js";
 import { CliError, EXIT_API, FileError } from "./errors.js";
@@ -9,6 +9,7 @@ import { displayPaymentInfo, statusLabel } from "./display.js";
 import { isJsonMode, outputResult } from "./output.js";
 import { log } from "./logger.js";
 import { isTTY } from "./tty.js";
+import { startSpinner } from "./spinner.js";
 import { pollUntilComplete, type PollOptions, type PollResult } from "./poll.js";
 
 /** `--timeout <minutos>` → ms, falling back when the value is not a number. */
@@ -106,7 +107,7 @@ export interface WaitOptions {
 export async function waitForOrder(orderId: string, opts: WaitOptions): Promise<PollResult> {
   const spinner: Ora | null =
     isTTY() && !isJsonMode()
-      ? ora({ text: statusLabel(opts.initialStatus ?? "pending_payment"), stream: process.stderr }).start()
+      ? startSpinner(statusLabel(opts.initialStatus ?? "pending_payment"))
       : null;
 
   const result = await pollUntilComplete(orderId, {
