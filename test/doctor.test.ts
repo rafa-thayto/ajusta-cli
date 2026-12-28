@@ -9,12 +9,15 @@ function tmpDir(prefix: string): string {
   return fs.mkdtempSync(path.join(os.tmpdir(), prefix));
 }
 
-test("checkNodeVersion passes on 20+ and fails below", () => {
-  assert.equal(checkNodeVersion("20.0.0").status, "pass");
-  assert.equal(checkNodeVersion("22.16.0").status, "pass");
-  const old = checkNodeVersion("18.20.0");
-  assert.equal(old.status, "fail");
-  assert.ok(old.hint);
+test("checkNodeVersion follows engines: ^22.22.2 || ^24.15.0 || >=26", () => {
+  for (const version of ["22.22.2", "22.23.0", "24.15.0", "24.19.1", "26.0.0", "27.1.0"]) {
+    assert.equal(checkNodeVersion(version).status, "pass", version);
+  }
+  for (const version of ["20.20.2", "22.22.1", "22.16.0", "23.11.0", "24.14.9", "25.9.0"]) {
+    const check = checkNodeVersion(version);
+    assert.equal(check.status, "fail", version);
+    assert.ok(check.hint);
+  }
 });
 
 test("checkApi passes on {status:'ok'} and fails with the reason otherwise", async () => {

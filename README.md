@@ -18,7 +18,7 @@ Ou execute sem instalar:
 npx ajusta <comando>
 ```
 
-Requer **Node.js 20+**.
+Requer **Node.js 22.22.2+** (linha 22), **24.15+** ou **26+**.
 
 ## Uso rápido
 

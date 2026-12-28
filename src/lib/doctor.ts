@@ -23,17 +23,25 @@ export interface DoctorReport {
   checks: DoctorCheck[];
 }
 
-const MIN_NODE_MAJOR = 20;
+/** Mirrors `engines.node` in package.json. */
+const SUPPORTED_NODE = "22.22.2+, 24.15+ ou 26+";
+
+function isSupportedNode(version: string): boolean {
+  const [major = 0, minor = 0, patch = 0] = version.split(".").map((part) => parseInt(part, 10));
+  if (major >= 26) return true;
+  if (major === 24) return minor >= 15;
+  if (major !== 22) return false;
+  return minor > 22 || (minor === 22 && patch >= 2);
+}
 
 export function checkNodeVersion(version: string = process.versions.node): DoctorCheck {
-  const major = parseInt(version.split(".")[0] ?? "0", 10);
-  if (major >= MIN_NODE_MAJOR) {
+  if (isSupportedNode(version)) {
     return { id: "node", status: "pass", message: `Node.js ${version}` };
   }
   return {
     id: "node",
     status: "fail",
-    message: `Node.js ${version} — o ajusta requer ${MIN_NODE_MAJOR}+.`,
+    message: `Node.js ${version} — o ajusta requer ${SUPPORTED_NODE}.`,
     hint: "Atualize o Node.js em https://nodejs.org",
   };
 }
