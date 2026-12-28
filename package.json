@@ -40,8 +40,8 @@
     "node": ">=20.12.0"
   },
   "dependencies": {
-    "@inquirer/prompts": "^8.4.1",
-    "chalk": "^5.4.1",
+    "@inquirer/prompts": "^8.8.2",
+    "chalk": "^5.6.2",
     "commander": "^13.1.0",
     "mime-types": "^2.1.35",
     "ora": "^8.2.0",
@@ -49,10 +49,10 @@
   },
   "devDependencies": {
     "@types/mime-types": "^2.1.4",
-    "@types/node": "^22.15.3",
+    "@types/node": "^22.20.8",
     "@types/qrcode-terminal": "^0.12.2",
-    "tsup": "^8.4.0",
-    "tsx": "^4.21.0",
+    "tsup": "^8.5.1",
+    "tsx": "^4.23.16",
     "typescript": "^5.8.3"
   }
 }
